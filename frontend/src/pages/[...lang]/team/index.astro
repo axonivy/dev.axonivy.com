@@ -28,6 +28,7 @@ type TeamMember = {
   education: string;
   function: string;
   slogan: string;
+  extra?: string;
 };
 
 const team: TeamMember[] = [
@@ -128,6 +129,7 @@ const team: TeamMember[] = [
     education: t("team.education.informationTechnologyEfz"),
     function: t("team.roles.coreDeveloper"),
     slogan: t("team.slogans.jla"),
+    extra: "jacek",
   },
   {
     name: "Colin Graf",
@@ -159,10 +161,12 @@ const team: TeamMember[] = [
                 width={115}
                 height={192}
                 class="shrink-0 rounded-md object-cover pt-2"
+                data-extra={member.extra}
               />
             ) : (
               AvatarSvg && (
                 <AvatarSvg
+                  data-extra={member.extra}
                   aria-label={t("team.avatar", { name: member.name })}
                   class="h-48 w-auto shrink-0 rounded-md"
                 />
@@ -181,3 +185,10 @@ const team: TeamMember[] = [
       })}
   </div>
 </Layout>
+
+<script>
+  // Team extra: gets the avatar element. Respect prefers-reduced-motion and leave the page as you found it.
+  import jacek from "@/components/team-extras/jacek";
+  const avatar = document.querySelector<HTMLElement>('[data-extra="jacek"]');
+  if (avatar) jacek(avatar);
+</script>
