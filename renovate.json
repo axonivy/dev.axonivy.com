@@ -5,6 +5,9 @@
     "security:minimumReleaseAgeNpm",
     "local>axonivy/renovate-config:npm"
   ],
+  "baseBranchPatterns": [
+    "master"
+  ],
   "packageRules": [
     {
       "description": "Group non-major frontend dependency updates",
