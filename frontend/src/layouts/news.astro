@@ -1,15 +1,21 @@
 ---
 import Footer from "@/components/footer.astro";
 import Header from "@/components/header.astro";
+import OpenGraph from "@/components/open-graph.astro";
 import "@/styles/global.css";
 import { Font } from "astro:assets";
 
 interface Props {
   tabTitle?: string;
+  ogTitle?: string;
+  description?: string;
 }
 
-const { tabTitle } = Astro.props;
+const { tabTitle, ogTitle, description } = Astro.props;
 const lang = Astro.currentLocale ?? "en";
+const pageTitle = tabTitle
+  ? `${tabTitle} | Axon Ivy Developer`
+  : "Axon Ivy Developer";
 ---
 
 <html lang={lang}>
@@ -23,11 +29,12 @@ const lang = Astro.currentLocale ?? "en";
     <link rel="manifest" href="/site.webmanifest" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta
-      property="og:title"
-      content={"Axon Ivy Developer" + (tabTitle ? ` - ${tabTitle}` : "")}
+    <OpenGraph
+      title={ogTitle ?? pageTitle}
+      description={description}
     />
-    <title>Axon Ivy Developer {tabTitle ? ` - ${tabTitle}` : ""}</title>
+
+    <title>{pageTitle}</title>
   </head>
   <body>
     <header>

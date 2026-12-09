@@ -1,6 +1,7 @@
 ---
 import Footer from "@/components/footer.astro";
 import Header from "@/components/header.astro";
+import OpenGraph from "@/components/open-graph.astro";
 import { Base, H1 } from "@/components/ui/typography";
 import "@/styles/global.css";
 import { Font } from "astro:assets";
@@ -20,6 +21,15 @@ interface Props {
 
 const { tabTitle, title, description, left } = Astro.props;
 const hasHeroBg = Boolean(title) && Astro.slots.has("hero-background");
+const pageTitle = tabTitle
+  ? `${tabTitle} | Axon Ivy Developer`
+  : "Axon Ivy Developer";
+const metaDescription =
+  typeof description === "string"
+    ? description
+    : description
+      ? `${description.before}${description.link.label}${description.after}`
+      : undefined;
 ---
 
 <html lang="en">
@@ -33,11 +43,11 @@ const hasHeroBg = Boolean(title) && Astro.slots.has("hero-background");
     <link rel="manifest" href="/site.webmanifest" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta
-      property="og:title"
-      content={"Axon Ivy Developer" + (tabTitle ? ` - ${tabTitle}` : "")}
+    <OpenGraph
+      title={pageTitle}
+      description={metaDescription}
     />
-    <title>Axon Ivy Developer {tabTitle ? `- ${tabTitle}` : ""}</title>
+    <title>{pageTitle}</title>
   </head>
   <body>
     <div class="flex min-h-screen flex-col">
