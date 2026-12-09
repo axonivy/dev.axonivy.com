@@ -10,6 +10,7 @@ const backendUrl = process.env.BACKEND_URL ?? "http://localhost:8080";
 const docsUrl = process.env.DOCS_URL ?? "https://developer.axonivy.com";
 
 export default defineConfig({
+  site: "https://developer.axonivy.com",
   output: "static",
   outDir: "../backend/src/web/astro",
 
