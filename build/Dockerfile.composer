@@ -1,1 +1,1 @@
-FROM composer:2.11.3
+FROM composer:2.11.4
