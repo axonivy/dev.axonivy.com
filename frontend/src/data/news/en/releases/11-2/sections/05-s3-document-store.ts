@@ -45,7 +45,7 @@ const section: NewsSection = {
     },
     {
       label: `Docker Sample`,
-      url: `https://github.com/axonivy/docker-samples/tree/master/ivy-s3`,
+      url: `https://github.com/axonivy/docker-samples/tree/main/ivy-s3`,
     },
   ],
   images: [`11.2/s3/01-S3.png`, `11.2/s3/02-engine-cockpit-documents.png`],
