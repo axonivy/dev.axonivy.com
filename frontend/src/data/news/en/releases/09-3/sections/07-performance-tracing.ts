@@ -37,7 +37,7 @@ const section: NewsSection = {
     },
     {
       label: `Jaeger Tracing Example`,
-      url: `https://github.com/axonivy/docker-samples/tree/master/ivy-tracing`,
+      url: `https://github.com/axonivy/docker-samples/tree/main/ivy-tracing`,
     },
     {
       label: `Cache View`,

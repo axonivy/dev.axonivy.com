@@ -37,11 +37,11 @@ const section: NewsSection = {
     },
     {
       label: `HAProxy Scaling Example`,
-      url: `https://github.com/axonivy/docker-samples/tree/master/ivy-scaling-haproxy`,
+      url: `https://github.com/axonivy/docker-samples/tree/main/ivy-scaling-haproxy`,
     },
     {
       label: `Nginx Scaling Example`,
-      url: `https://github.com/axonivy/docker-samples/tree/master/ivy-scaling-nginx`,
+      url: `https://github.com/axonivy/docker-samples/tree/main/ivy-scaling-nginx`,
     },
   ],
   images: [

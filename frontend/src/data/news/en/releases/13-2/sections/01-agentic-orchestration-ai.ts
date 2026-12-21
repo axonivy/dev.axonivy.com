@@ -29,7 +29,7 @@ const section: NewsSection = {
     },
     {
       label: `Smart Core`,
-      url: `https://github.com/axonivy/smart-core/tree/master`,
+      url: `https://github.com/axonivy/smart-core/tree/main`,
     },
     {
       label: `AI powered process orchestration for the enterprise`,

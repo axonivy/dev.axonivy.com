@@ -64,7 +64,7 @@ pipeline {
                 junit testDataPublishers: [[$class: 'StabilityTestDataPublisher']], testResults: 'report.xml'
               }
               // bom
-              if (env.BRANCH_NAME == 'master') {
+              if (env.BRANCH_NAME == 'main') {
                 sh 'pnpm run sbom'
               }
             }
@@ -95,7 +95,7 @@ pipeline {
               }
 
               // bom
-              if (env.BRANCH_NAME == 'master') {
+              if (env.BRANCH_NAME == 'main') {
                 sh 'composer require --dev cyclonedx/cyclonedx-php-composer --no-progress'
                 sh 'composer CycloneDX:make-sbom --output-format=JSON --output-file=bom.json'
               }
@@ -104,9 +104,9 @@ pipeline {
         }
 
         script {
-          if (env.BRANCH_NAME == 'master') {
-            sh "docker run -v './':'/sbom' cyclonedx/cyclonedx-cli merge --hierarchical --name dev.axonivy.com --version master --input-files /sbom/backend/bom.json /sbom/frontend/bom.json --output-file /sbom/full-sbom.json"
-            uploadBOM(projectName: 'dev.axonivy.com', projectVersion: 'master', bomFile: 'full-sbom.json')
+          if (env.BRANCH_NAME == 'main') {
+            sh "docker run -v './':'/sbom' cyclonedx/cyclonedx-cli merge --hierarchical --name dev.axonivy.com --version main --input-files /sbom/backend/bom.json /sbom/frontend/bom.json --output-file /sbom/full-sbom.json"
+            uploadBOM(projectName: 'dev.axonivy.com', projectVersion: 'main', bomFile: 'full-sbom.json')
           }
         }
       }
@@ -114,7 +114,7 @@ pipeline {
 
     stage('sonar') {
       when {
-        branch 'master'
+        branch 'main'
       }
       agent {
         docker {
@@ -138,7 +138,7 @@ pipeline {
 
     stage('deploy') {
       when {
-        branch 'master'
+        branch 'main'
       }
       agent {
         docker {

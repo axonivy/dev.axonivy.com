@@ -6,7 +6,7 @@
     "local>axonivy/renovate-config:npm"
   ],
   "baseBranchPatterns": [
-    "master"
+    "main"
   ],
   "packageRules": [
     {
