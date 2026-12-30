@@ -16,6 +16,19 @@ type Version = 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16;
 export default function getDeprecations(t: TFunction): Deprecation[] {
   return [
     {
+      name: t("deprecation.features.jsp"),
+      nameHref:
+        "/doc/14.0/en/getting-productive/user-interface/web-page/index.html#jsp-page",
+      successor: t("deprecation.successors.staticJsfPage"),
+      successorHref:
+        "/doc/14.0/en/getting-productive/user-interface/static-jsf-pages.html",
+      released: 3,
+      deprecated: 15,
+      removed: 15,
+      description:
+        "JSP pages are no longer supported. Use static JSF pages or plain HTML pages instead.",
+    },
+    {
       name: t("deprecation.features.dropin"),
       nameHref:
         "https://developer.axonivy.com/doc/12.0/en/concepts/3rd-party-integration/process-extensions.html#dropin-elements",

@@ -36,6 +36,7 @@
       "fontAwesome": "Font Awesome Icons",
       "guava": "Java-Bibliothek - Guava",
       "httpClient": "Java-Bibliothek - Apache HTTP Client",
+      "jsp": "JSP-Seiten",
       "ntlm": "NTLM-Authentifizierung für REST- und SOAP-Webservice-Clients",
       "overriding": "Überschreiben (Case Scope)",
       "projectImport": "Import von Ivy-3.9-Projekten",
@@ -89,6 +90,7 @@
       "jdk": "JDK",
       "overriding": "Überschreiben (Strict)",
       "programElements": "Programmelemente im Projekt",
+      "staticJsfPage": "Statische JSF-Seiten",
       "tabler": "Tabler Icons",
       "vscodeDesigner": "VS Code PRO Designer-Erweiterung"
     },
